@@ -24,7 +24,6 @@ export function HeroSection() {
   const sectionRef = useRef(null);
   const centerGroupRef = useRef(null);
   const archSvgRef = useRef(null);
-  const ornamentGroupRef = useRef(null);
 
   const { couple, wedding, invocation, cover } = weddingData;
 
@@ -51,21 +50,6 @@ export function HeroSection() {
           }
         );
       }
-
-      if (ornamentGroupRef.current) {
-        const swayNodes = ornamentGroupRef.current.querySelectorAll('.hero-sway');
-        swayNodes.forEach((node, idx) => {
-          gsap.to(node, {
-            rotation: idx % 2 === 0 ? 1.8 : -1.8,
-            y: idx % 2 === 0 ? -4 : 4,
-            duration: 3.4 + idx * 0.4,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-            force3D: true,
-          });
-        });
-      }
     },
     { scope: sectionRef }
   );
@@ -84,10 +68,7 @@ export function HeroSection() {
       className="relative w-full paper-texture overflow-hidden pt-6 pb-8 sm:pt-8 sm:pb-10 px-4 sm:px-8"
     >
       <div className="relative z-10 max-w-6xl mx-auto">
-        <div
-          ref={ornamentGroupRef}
-          className="relative border-2 border-maroon/80 bg-ivory/80 px-4 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12 shadow-[var(--shadow-editorial)] overflow-hidden"
-        >
+        <div className="relative border-2 border-maroon/80 bg-ivory/80 px-4 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12 shadow-[var(--shadow-editorial)] overflow-hidden">
           <FloatingPetals maxCount={6} />
 
           <div
@@ -95,13 +76,13 @@ export function HeroSection() {
             className="pointer-events-none absolute inset-1.5 border border-gold/80"
           />
 
-          {/* Swaying Climbing Vines & Corner Peacocks */}
-          <FloralVineSVG className="hero-sway hidden md:block absolute top-2 left-3 w-20 h-44 opacity-85 origin-bottom" />
-          <FloralVineSVG flipped className="hero-sway hidden md:block absolute top-2 right-3 w-20 h-44 opacity-85 origin-bottom" />
-          <PeacockFloralSVG className="hero-sway hidden lg:block absolute -bottom-2 -left-2 w-40 h-40 opacity-90 origin-bottom-left" />
+          {/* Stationary Climbing Vines & Corner Peacocks */}
+          <FloralVineSVG className="hidden md:block absolute top-2 left-3 w-20 h-44 opacity-85" />
+          <FloralVineSVG flipped className="hidden md:block absolute top-2 right-3 w-20 h-44 opacity-85" />
+          <PeacockFloralSVG className="hidden lg:block absolute bottom-1 left-2 w-40 h-40 opacity-90" />
           <PeacockFloralSVG
             flipped
-            className="hero-sway hidden lg:block absolute -bottom-2 -right-2 w-40 h-40 opacity-90 origin-bottom-right"
+            className="hidden lg:block absolute bottom-1 right-2 w-40 h-40 opacity-90"
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
@@ -164,7 +145,9 @@ export function HeroSection() {
 
               <h1 className="relative z-10 font-script text-5xl sm:text-6xl lg:text-[4.35rem] text-maroon leading-[1.08] my-1.5">
                 <TextReveal as="span" trigger="mount" delay={0.14}>
-                  {`${couple.bride.firstName} & ${couple.groom.firstName}`}
+                  {couple.displayOrder === 'groomFirst'
+                    ? `${couple.groom.firstName} & ${couple.bride.firstName}`
+                    : `${couple.bride.firstName} & ${couple.groom.firstName}`}
                 </TextReveal>
               </h1>
 
@@ -196,4 +179,30 @@ export function HeroSection() {
             </div>
 
             {/* Right Cusped Jharokha Cameo */}
-            <div className="hidden lg:flex lg:order-3 lg:col-sp
+            <div className="hidden lg:flex lg:order-3 lg:col-span-3 justify-center">
+              <ParallaxImage range={24} className="w-full max-w-[225px]">
+                <ImageReveal trigger="mount" direction="bottom" delay={0.12} duration={1.05}>
+                  <JharokhaArchFrame>
+                    <img
+                      src={weddingData.gallerySection.items[0]?.photo || wedding.heroPhoto}
+                      alt={
+                        weddingData.gallerySection.items[0]?.photoAlt ||
+                        wedding.heroPhotoAlt
+                      }
+                      width={800}
+                      height={1060}
+                      loading="eager"
+                      className="w-full aspect-[4/5] object-cover"
+                    />
+                  </JharokhaArchFrame>
+                </ImageReveal>
+              </ParallaxImage>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default HeroSection;

@@ -67,4 +67,30 @@ export function FamilySection() {
           opacity={0.85}
           className="w-14 h-8 mb-1"
         />
-        <TextReveal as="h2" className="type-h2 text-maroon font-normal m
+        <TextReveal as="h2" className="type-h2 text-maroon font-normal mb-2">
+          With Best Compliments
+        </TextReveal>
+
+        <p className="font-serif text-lg text-ink font-medium mb-1">
+          {familySection.brideFamily?.heading} &amp; {familySection.groomFamily?.heading}
+        </p>
+
+        <p className="text-sm text-ink-soft leading-relaxed mb-3">
+          {familySection.brideFamily?.hosts} &middot; {familySection.groomFamily?.hosts}
+        </p>
+
+        {familySection.coupleNote && (
+          <p className="font-serif italic text-base text-burgundy leading-relaxed">
+            &ldquo;{familySection.coupleNote}&rdquo;
+          </p>
+        )}
+      </SectionReveal>
+
+      <div className="sm:hidden flex justify-end mt-4">
+        <RoyalElephantSVG className="w-28 h-22" />
+      </div>
+    </section>
+  );
+}
+
+export default FamilySection;

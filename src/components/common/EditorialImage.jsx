@@ -36,7 +36,7 @@ export function EditorialImage({
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center bg-beige px-6 text-center">
           <div className="h-12 w-12 rounded-full border border-gold/60 flex items-center justify-center mb-3">
-            <span className="font-script text-2xl text-maroon">A &amp; M</span>
+            <span className="font-script text-2xl text-maroon">V &amp; M</span>
           </div>
           <p className="type-eyebrow text-gold-dark text-[11px]">{fallbackLabel}</p>
         </div>

@@ -62,21 +62,6 @@ export function OurStory() {
           );
         }
       }
-
-      if (sectionRef.current) {
-        const trees = sectionRef.current.querySelectorAll('.story-sway');
-        trees.forEach((node, idx) => {
-          gsap.to(node, {
-            rotation: idx % 2 === 0 ? 1.5 : -1.5,
-            y: -3,
-            duration: 3.8,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-            force3D: true,
-          });
-        });
-      }
     },
     { scope: sectionRef, dependencies: [milestones.length] }
   );
@@ -98,8 +83,8 @@ export function OurStory() {
           className="pointer-events-none absolute inset-1.5 border border-gold/75"
         />
 
-        <BotanicalTreeSVG className="story-sway hidden lg:block absolute bottom-1 left-2 w-40 h-40 opacity-90 origin-bottom-left" />
-        <FloralVineSVG flipped className="story-sway hidden lg:block absolute bottom-2 right-2 w-20 h-44 opacity-85 origin-bottom" />
+        <BotanicalTreeSVG className="hidden lg:block absolute bottom-1 left-2 w-40 h-40 opacity-90" />
+        <FloralVineSVG flipped className="hidden lg:block absolute bottom-2 right-2 w-20 h-44 opacity-85" />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <SectionReveal className="lg:col-span-5 flex flex-col items-center text-center px-2 lg:pl-14">
@@ -177,4 +162,36 @@ export function OurStory() {
             <motion.div
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, heig
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0.2 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="mt-10 pt-8 border-t border-gold/60 grid grid-cols-1 md:grid-cols-3 gap-6">
+                {milestones.map((item, index) => (
+                  <article
+                    key={item.id || index}
+                    className="bg-ivory/95 border border-maroon/40 p-5 text-center flex flex-col items-center shadow-sm"
+                  >
+                    <span className="type-eyebrow text-[10px] text-gold-dark mb-1">
+                      {item.chapter} &middot; {item.dateLabel}
+                    </span>
+                    <h3 className="type-h3 text-maroon mb-1">{item.title}</h3>
+                    <p className="font-serif italic text-sm text-burgundy mb-3">
+                      {item.location}
+                    </p>
+                    <OrnamentalDivider variant="minimal" theme="gold" maxWidth="110px" />
+                    <p className="text-sm text-ink-soft leading-relaxed mt-3">
+                      {item.description}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
+
+export default OurStory;

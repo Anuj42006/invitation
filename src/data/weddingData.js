@@ -7,17 +7,17 @@
 
 export const weddingData = {
   meta: {
-    title: 'vaibhav & madhvi — Royal Wedding Invitation',
+    title: 'Vaibhav Jha & Madhvi Singh — Royal Wedding Invitation',
     description:
-      'With the blessings of the Rathore & Sharma families, you are cordially invited to celebrate the royal wedding of madhvi and vaibhav on 18th December 2026 in Udaipur, Rajasthan.',
+      'With the blessings of the Jha & Singh families, you are cordially invited to celebrate the royal wedding of Vaibhav Jha and Madhvi Singh on 18th December 2026 in Udaipur, Rajasthan.',
     publishedUrl: 'https://example.com/vaibhav-madhvi-invitation', // Replace with your live domain when deployed
     ogImage: '/images/couple-hero.jpg',
-    monogram: 'A & M',
+    monogram: 'V & M',
     initials: {
-      groom: 'A',
+      groom: 'V',
       bride: 'M',
     },
-    hashtag: '#vaibhavKimadhvi',
+    hashtag: '#VaibhavKiMadhvi',
     backgroundMusicUrl: '', // Supply a licensed MP3/OGG path (e.g. '/audio/shehnai.mp3') to enable music playback
     backgroundMusicLabel: 'Traditional Instrumental',
   },
@@ -30,33 +30,33 @@ export const weddingData = {
   },
 
   cover: {
-    familyLine: 'With the blessings of the Sharma & Rathore Families',
+    familyLine: 'With the blessings of the Jha & Singh Families',
     heading: 'You Are Cordially Invited',
     subheading: 'To celebrate the sacred union of',
     tapToOpen: 'Tap to Open',
     skipIntro: 'Skip Intro',
-    sealText: 'A · M',
+    sealText: 'V · M',
   },
 
   couple: {
-    displayOrder: 'brideFirst', // 'brideFirst' or 'groomFirst'
+    displayOrder: 'groomFirst', // 'brideFirst' or 'groomFirst'
     bride: {
-      firstName: 'madhvi',
-      fullName: 'madhvi Rathore',
+      firstName: 'Madhvi',
+      fullName: 'Madhvi Singh',
       roleLabel: 'The Bride',
-      parentsLine: 'Daughter of Smt. Vasundhara & Shri Vikramaditya Rathore',
-      grandparentsLine: 'Granddaughter of Late Smt. Gayatri Devi & Shri Rajendra Singh Rathore',
+      parentsLine: 'Daughter of Smt. Vasundhara Singh & Shri Vikramaditya Singh',
+      grandparentsLine: 'Granddaughter of Late Smt. Gayatri Devi & Shri Rajendra Singh',
       hometown: 'Udaipur, Rajasthan',
       bio: 'An architectural conservationist with a quiet reverence for heritage courtyards, classical sitar, and handwritten letters.',
       photo: '/images/bride-portrait.jpg',
       photoAlt: 'Editorial portrait of the bride in royal maroon and antique gold attire',
     },
     groom: {
-      firstName: 'vaibhav',
-      fullName: 'vaibhav Sharma',
+      firstName: 'Vaibhav',
+      fullName: 'Vaibhav Jha',
       roleLabel: 'The Groom',
-      parentsLine: 'Son of Smt. Kavita & Shri Devendra Sharma',
-      grandparentsLine: 'Grandson of Smt. Shanta Devi & Late Shri Harishchandra Sharma',
+      parentsLine: 'Son of Smt. Kavita Jha & Shri Devendra Jha',
+      grandparentsLine: 'Grandson of Smt. Shanta Devi & Late Shri Harishchandra Jha',
       hometown: 'Jaipur, Rajasthan',
       bio: 'A design entrepreneur drawn to timeless craft, early morning filter coffee, and the enduring warmth of family traditions.',
       photo: '/images/groom-portrait.jpg',
@@ -85,12 +85,12 @@ export const weddingData = {
     heading: 'A Sacred Celebration of Love & Legacy',
     salutation: 'Dearest Family & Friends,',
     paragraphs: [
-      'With immense joy in our hearts and the cherished blessings of our elders, the Rathore and Sharma families warmly invite you to grace the wedding celebrations of madhvi and vaibhav.',
+      'With immense joy in our hearts and the cherished blessings of our elders, the Jha and Singh families warmly invite you to grace the wedding celebrations of Vaibhav Jha and Madhvi Singh.',
       'As winter settles gently over the City of Lakes, we gather beneath heritage arches, marigold garlands, and starlit skies to honour timeless rituals and begin a new chapter together. Your presence, warmth, and blessings will make every ceremony truly unforgettable.',
     ],
     closingLine: 'We look forward to welcoming you with open arms.',
     hostsSignature:
-      'With love and warmth,\nSmt. Vasundhara & Shri Vikramaditya Rathore\nSmt. Kavita & Shri Devendra Sharma',
+      'With love and warmth,\nSmt. Kavita Jha & Shri Devendra Jha\nSmt. Vasundhara Singh & Shri Vikramaditya Singh',
   },
 
   storySection: {
@@ -216,7 +216,7 @@ export const weddingData = {
     scriptAccent: 'Save the Date',
     title: 'Until We Say I Do',
     expiredTitle: 'The Celebrations Have Begun',
-    expiredMessage: 'Join us in blessing madhvi & vaibhav as their royal wedding festivities unfold.',
+    expiredMessage: 'Join us in blessing Vaibhav & Madhvi as their royal wedding festivities unfold.',
     invalidMessage: 'Wedding schedule date is currently being finalized.',
   },
 
@@ -333,20 +333,20 @@ export const weddingData = {
     title: 'Family & Best Compliments',
     subtitle: 'With gratitude to our elders whose grace illuminates every ritual.',
     brideFamily: {
-      heading: 'The Rathore Family',
-      hosts: 'Smt. Vasundhara & Shri Vikramaditya Rathore',
-      elders: 'Grandparents: Late Smt. Gayatri Devi & Shri Rajendra Singh Rathore',
+      heading: 'The Singh Family',
+      hosts: 'Smt. Vasundhara Singh & Shri Vikramaditya Singh',
+      elders: 'Grandparents: Late Smt. Gayatri Devi & Shri Rajendra Singh',
       city: 'Udaipur, Rajasthan',
     },
     groomFamily: {
-      heading: 'The Sharma Family',
-      hosts: 'Smt. Kavita & Shri Devendra Sharma',
-      elders: 'Grandparents: Smt. Shanta Devi & Late Shri Harishchandra Sharma',
+      heading: 'The Jha Family',
+      hosts: 'Smt. Kavita Jha & Shri Devendra Jha',
+      elders: 'Grandparents: Smt. Shanta Devi & Late Shri Harishchandra Jha',
       city: 'Jaipur, Rajasthan',
     },
     bestComplimentsHeading: 'With Best Compliments From',
     bestComplimentsFrom: [
-      'Rathore & Sharma Parivar',
+      'Jha & Singh Parivar',
       'Karan, Ananya, Kabir & Rhea',
       'Aunts, Uncles, Cousins & Cherished Friends',
     ],

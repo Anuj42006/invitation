@@ -4,6 +4,7 @@ import weddingData from '../../data/weddingData';
 import { prefersReducedMotion } from '../../animations/gsapConfig';
 import { RoyalScallopButton, TapestryBorderBand } from '../common/HeritageMotifs';
 import GoldParticles from '../animations/GoldParticles';
+import FloatingPetals from '../animations/FloatingPetals';
 import FloralAnimation from '../animations/FloralAnimation';
 import TextReveal from '../animations/TextReveal';
 
@@ -40,6 +41,7 @@ export function ClosingSection({ onReplayIntro, onOpenDesignPreview }) {
 
       <div className="relative py-12 sm:py-16 px-5 sm:px-10">
         <GoldParticles maxCount={8} />
+        <FloatingPetals maxCount={5} />
 
         <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center text-center">
           {/* Left Presence Prompt */}
@@ -61,7 +63,9 @@ export function ClosingSection({ onReplayIntro, onOpenDesignPreview }) {
               View Ceremonies
             </RoyalScallopButton>
             <p className="font-script text-3xl text-gold-light mt-4">
-              {couple.bride.firstName} &amp; {couple.groom.firstName}
+              {couple.displayOrder === 'groomFirst'
+                ? `${couple.groom.firstName} & ${couple.bride.firstName}`
+                : `${couple.bride.firstName} & ${couple.groom.firstName}`}
             </p>
             <p className="type-eyebrow text-[10px] text-gold/80 mt-0.5">
               {wedding.displayDate} &middot; {meta.hashtag}

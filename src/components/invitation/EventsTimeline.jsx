@@ -180,4 +180,27 @@ export function EventsTimeline() {
                 </span>
               )}
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-maroon" strokeWi
+                <MapPin className="w-3.5 h-3.5 text-maroon" strokeWidth={1.7} />
+                <span>{activeEvent.venue}</span>
+              </span>
+
+              {activeEvent.mapUrl && (
+                <a
+                  href={activeEvent.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-auto inline-flex items-center gap-1 type-eyebrow text-[10px] text-maroon hover:text-burgundy border-b border-gold pb-0.5"
+                >
+                  <span>Directions</span>
+                  <ExternalLink className="w-3 h-3" strokeWidth={1.7} />
+                </a>
+              )}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      )}
+    </section>
+  );
+}
+
+export default EventsTimeline;

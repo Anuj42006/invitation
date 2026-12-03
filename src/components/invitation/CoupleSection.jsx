@@ -1,7 +1,5 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import weddingData from '../../data/weddingData';
-import { gsap } from '../../animations/gsapConfig';
-import useGSAPAnimation from '../../hooks/useGSAPAnimation';
 import SectionReveal from '../common/SectionReveal';
 import {
   JharokhaArchFrame,
@@ -14,39 +12,18 @@ import TextReveal from '../animations/TextReveal';
 import FloralAnimation from '../animations/FloralAnimation';
 
 /**
- * Meet the Couple band with swaying botanical & peacock corner illustrations
+ * Meet the Couple band with stationary botanical & peacock corner illustrations
  * and twin cusped Jharokha portraits.
  */
 export function CoupleSection() {
-  const sectionRef = useRef(null);
   const { couple } = weddingData;
   const leftPerson =
     couple.displayOrder === 'groomFirst' ? couple.groom : couple.bride;
   const rightPerson =
     couple.displayOrder === 'groomFirst' ? couple.bride : couple.groom;
 
-  useGSAPAnimation(
-    () => {
-      if (!sectionRef.current) return;
-      const swayItems = sectionRef.current.querySelectorAll('.couple-sway');
-      swayItems.forEach((node, idx) => {
-        gsap.to(node, {
-          rotation: idx % 2 === 0 ? 2 : -2,
-          y: idx % 2 === 0 ? -3 : 3,
-          duration: 3.6 + idx * 0.3,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-          force3D: true,
-        });
-      });
-    },
-    { scope: sectionRef }
-  );
-
   return (
     <section
-      ref={sectionRef}
       id="meet-the-couple"
       aria-label="Meet the Couple"
       className="relative parchment-surface py-14 sm:py-20 px-4 sm:px-8 overflow-hidden"
@@ -57,13 +34,13 @@ export function CoupleSection() {
           className="pointer-events-none absolute inset-1.5 border border-gold/75"
         />
 
-        {/* Swaying Botanical Vines & Corner Peacocks */}
-        <FloralVineSVG className="couple-sway hidden md:block absolute top-2 left-2 w-16 h-36 opacity-85 origin-top" />
-        <FloralVineSVG flipped className="couple-sway hidden md:block absolute top-2 right-2 w-16 h-36 opacity-85 origin-top" />
-        <PeacockFloralSVG className="couple-sway hidden lg:block absolute bottom-1 left-2 w-40 h-40 opacity-95 origin-bottom-left" />
+        {/* Stationary Botanical Vines & Corner Peacocks */}
+        <FloralVineSVG className="hidden md:block absolute top-2 left-2 w-16 h-36 opacity-85" />
+        <FloralVineSVG flipped className="hidden md:block absolute top-2 right-2 w-16 h-36 opacity-85" />
+        <PeacockFloralSVG className="hidden lg:block absolute bottom-1 left-2 w-40 h-40 opacity-95" />
         <PeacockFloralSVG
           flipped
-          className="couple-sway hidden lg:block absolute bottom-1 right-2 w-40 h-40 opacity-95 origin-bottom-right"
+          className="hidden lg:block absolute bottom-1 right-2 w-40 h-40 opacity-95"
         />
 
         {/* Centered Section Header */}
@@ -92,7 +69,7 @@ export function CoupleSection() {
               {leftPerson.roleLabel}
             </span>
             <h3 className="font-serif text-3xl sm:text-4xl text-maroon font-normal mb-1.5">
-              {leftPerson.firstName}
+              {leftPerson.fullName}
             </h3>
             <p className="font-serif text-base text-ink font-medium leading-snug mb-2 max-w-[230px]">
               {leftPerson.parentsLine}
@@ -146,5 +123,22 @@ export function CoupleSection() {
               {rightPerson.roleLabel}
             </span>
             <h3 className="font-serif text-3xl sm:text-4xl text-maroon font-normal mb-1.5">
-              {rightPerson.firstName}
- 
+              {rightPerson.fullName}
+            </h3>
+            <p className="font-serif text-base text-ink font-medium leading-snug mb-2 max-w-[230px]">
+              {rightPerson.parentsLine}
+            </p>
+            <p className="text-sm text-ink-soft leading-relaxed max-w-[240px]">
+              {rightPerson.bio}
+            </p>
+            <span className="mt-2 type-eyebrow text-[10px] text-burgundy">
+              {rightPerson.hometown}
+            </span>
+          </SectionReveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default CoupleSection;

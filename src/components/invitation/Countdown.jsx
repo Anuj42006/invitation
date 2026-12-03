@@ -145,4 +145,36 @@ export function Countdown() {
         <div
           role="timer"
           aria-live="polite"
-        
+          className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 my-6"
+        >
+          {units.map((unit, index) => (
+            <ScallopedCountdownPlaque
+              key={unit.label}
+              value={unit.value}
+              label={unit.label}
+              index={index}
+            />
+          ))}
+        </div>
+      )}
+
+      {status === 'expired' && (
+        <p className="relative z-10 font-serif italic text-xl text-gold-light text-center my-8">
+          {countdownSection.expiredMessage}
+        </p>
+      )}
+
+      {status === 'invalid' && (
+        <p className="relative z-10 font-serif italic text-base text-ivory/85 text-center my-8">
+          {countdownSection.invalidMessage}
+        </p>
+      )}
+
+      <OrnamentalDraw duration={1.6} stagger={0.04} className="relative z-10 -mx-2 -mb-2 pt-2">
+        <PalaceSkylineSVG className="w-full h-16 sm:h-20" />
+      </OrnamentalDraw>
+    </section>
+  );
+}
+
+export default Countdown;

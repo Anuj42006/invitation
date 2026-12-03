@@ -28,7 +28,10 @@ export function WelcomeScreen({ onMidReveal, onComplete }) {
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const { invocation, cover, couple, wedding } = weddingData;
-  const coupleNames = `${couple.bride.firstName} & ${couple.groom.firstName}`;
+  const coupleNames =
+    couple.displayOrder === 'groomFirst'
+      ? `${couple.groom.firstName} & ${couple.bride.firstName}`
+      : `${couple.bride.firstName} & ${couple.groom.firstName}`;
 
   useGSAPAnimation(
     () => {
