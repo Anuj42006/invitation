@@ -1,0 +1,106 @@
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: 1.72;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(200, 157, 84, 0.32);
+    color: var(--color-maroon-deep);
+  }
+}
+
+/* Subtle cream floral damask backdrop behind the central royal scroll */
+.damask-backdrop {
+  background-color: #F6EBDC;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none'%3E%3Cpath d='M48 12 C54 22, 54 32, 48 40 C42 32, 42 22, 48 12 Z M48 84 C54 74, 54 64, 48 56 C42 64, 42 74, 48 84 Z M12 48 C22 42, 32 42, 40 48 C32 54, 22 54, 12 48 Z M84 48 C74 42, 64 42, 56 48 C64 54, 74 54, 84 48 Z' fill='%23C89D54' fill-opacity='0.09'/%3E%3Ccircle cx='48' cy='48' r='5' fill='%23C89D54' fill-opacity='0.08'/%3E%3Ccircle cx='0' cy='0' r='4' fill='%23C89D54' fill-opacity='0.07'/%3E%3Ccircle cx='96' cy='0' r='4' fill='%23C89D54' fill-opacity='0.07'/%3E%3Ccircle cx='0' cy='96' r='4' fill='%23C89D54' fill-opacity='0.07'/%3E%3Ccircle cx='96' cy='96' r='4' fill='%23C89D54' fill-opacity='0.07'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* Warm aged handmade parchment texture */
+.paper-texture {
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(rgba(154, 112, 47, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(110, 22, 30, 0.04) 1px, transparent 0);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+.parchment-surface {
+  background-color: var(--color-beige);
+  background-image:
+    radial-gradient(rgba(110, 22, 30, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(200, 157, 84, 0.09) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.royal-surface {
+  background-color: var(--color-maroon);
+  background-image: radial-gradient(rgba(232, 210, 166, 0.07) 1px, transparent 0);
+  background-size: 26px 26px;
+}
+
+/* Editorial typography utilities */
+.type-hero {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+.type-script-xl {
+  font-family: var(--font-script);
+  font-size: var(--text-script-xl);
+  line-height: 1.12;
+}
+
+.type-h1 {
+  font-family: var(--font-serif);
+  font-size: var(--text-h1);
+  line-height: 1.1;
+}
+
+.type-h2 {
+  font-family: var(--font-serif);
+  font-size: var(--text-h2);
+  line-height: 1.16;
+}
+
+.type-h3 {
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  line-height: 1.25;
+}
+
+.type-eyebrow {
+  font-family: var(--font-display);
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Heritage double border framing */
+.royal-frame {
+  border: 1.5px solid var(--border-gold-strong);
+  box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(110, 22, 30, 0.22);
+}
+
+/* Scalloped Mughal Jharokha arch mask for photographs */
+.jharokha-mask {
+  border-top-left-radius: 50% 24%;
+  border-top-right-radius: 50% 24%;
+}

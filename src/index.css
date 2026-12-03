@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+@import './styles/theme.css';
+@import './styles/globals.css';
+@import './styles/animations.css';
+@import './styles/transitions.css';
+
+@theme {
+  --color-maroon: #6E161E;
+  --color-maroon-deep: #4E0D13;
+  --color-burgundy: #85222B;
+  --color-gold: #C89D54;
+  --color-gold-light: #E8D2A6;
+  --color-gold-dark: #9A702F;
+  --color-ivory: #F8EDDA;
+  --color-beige: #EFE0C4;
+  --color-ink: #361617;
+  --color-ink-soft: #5D3335;
+  --color-leaf: #4A663B;
+  --color-blossom: #B93A2E;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Cinzel', Georgia, serif;
+}

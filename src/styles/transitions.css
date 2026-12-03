@@ -1,0 +1,44 @@
+/* Lenis smooth scroll base rules & GPU-friendly transition helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.royal-reveal-mask {
+  will-change: transform, opacity;
+}
+
+.royal-parallax-layer {
+  will-change: transform;
+}
+
+.royal-digit-window {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .royal-reveal-mask,
+  .royal-parallax-layer {
+    will-change: auto;
+  }
+}
